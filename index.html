@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Growth Manager</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#080b14;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+
+.container{max-width:1100px;margin:auto}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:30px;
+}
+
+.logo{font-size:23px;font-weight:bold;color:#8b9cff}
+
+.badge{
+ background:#17243b;
+ padding:8px 12px;
+ border-radius:20px;
+ color:#83aaff;
+ font-size:12px;
+}
+
+h2{margin:20px 0}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:15px;
+}
+
+.card{
+ background:#121827;
+ border:1px solid #26334a;
+ border-radius:15px;
+ padding:20px;
+ margin-bottom:15px;
+}
+
+.label{color:#9aa7bc;font-size:13px}
+
+.number{
+ font-size:28px;
+ font-weight:bold;
+ margin-top:12px;
+}
+
+.blue{color:#5496ff}
+.pink{color:#ff70bd}
+.green{color:#37d9a0}
+
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:9px;
+ background:#526fff;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:hover{opacity:.85}
+
+input,select{
+ width:100%;
+ padding:13px;
+ background:#080e1c;
+ color:white;
+ border:1px solid #34425b;
+ border-radius:9px;
+ margin:8px 0 15px;
+}
+
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;
+}
+
+.progress{
+ height:9px;
+ background:#293247;
+ border-radius:20px;
+ overflow:hidden;
+ margin:15px 0;
+}
+
+.bar{
+ height:100%;
+ background:linear-gradient(90deg,#526fff,#b46bff);
+ width:0%;
+}
+
+.account{
+ margin-top:15px;
+}
+
+.account-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.small{font-size:12px;color:#9aa7bc}
+
+.delete{
+ background:#e04d63;
+ padding:8px 12px;
+}
+
+footer{
+ text-align:center;
+ color:#718096;
+ padding:30px;
+ font-size:12px;
+}
+
+@media(max-width:500px){
+ body{padding:12px}
+ .number{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div>
+  <div class="logo">SOCIAL GROWTH</div>
+  <div class="small">Multi Account Manager</div>
+ </div>
+ <div class="badge">● Dashboard</div>
+</header>
+
+<h2>Overview</h2>
+
+<div class="stats">
+
+<div class="card">
+ <div class="label">Total Followers</div>
+ <div class="number blue" id="total">0</div>
+</div>
+
+<div class="card">
+ <div class="label">Facebook Followers</div>
+ <div class="number blue" id="facebook">0</div>
+</div>
+
+<div class="card">
+ <div class="label">Instagram Followers</div>
+ <div class="number pink" id="instagram">0</div>
+</div>
+
+<div class="card">
+ <div class="label">Total Accounts</div>
+ <div class="number green" id="accounts">0</div>
+</div>
+
+</div>
+
+<h2>20K Target Progress</h2>
+
+<div class="card">
+ <div class="label">Overall Progress</div>
+ <div class="number" id="progressText">0%</div>
+ <div class="progress">
+  <div class="bar" id="overallBar"></div>
+ </div>
+ <div class="small">Target: 20,000 followers per account</div>
+</div>
+
+<h2>Add Social Account</h2>
+
+<div class="card">
+
+<form id="accountForm">
+
+<label>Account Name</label>
+<input id="name" placeholder="Enter account name" required>
+
+<label>Platform</label>
+<select id="platform">
+ <option value="Facebook">Facebook</option>
+ <option value="Instagram">Instagram</option>
+</select>
+
+<label>Current Followers</label>
+<input id="followers" type="number" min="0"
+placeholder="Example: 1500" required>
+
+<button type="submit">+ Add Account</button>
+
+</form>
+</div>
+
+<h2>My Accounts</h2>
+
+<div id="accountList"></div>
+
+<footer>
+SOCIAL GROWTH MANAGER © 2026
+</footer>
+
+</div>
+
+<script>
+
+let accounts = JSON.parse(
+ localStorage.getItem("socialAccounts") || "[]"
+);
+
+const TARGET = 20000;
+
+function save(){
+ localStorage.setItem(
+  "socialAccounts",
+  JSON.stringify(accounts)
+ );
+}
+
+function format(n){
+ return Number(n).toLocaleString("en-US");
+}
+
+function render(){
+
+let total=0;
+let fb=0;
+let ig=0;
+
+accounts.forEach(a=>{
+ total+=a.followers;
+
+ if(a.platform==="Facebook") fb+=a.followers;
+ if(a.platform==="Instagram") ig+=a.followers;
+});
+
+document.getElementById("total").innerText=format(total);
+document.getElementById("facebook").innerText=format(fb);
+document.getElementById("instagram").innerText=format(ig);
+document.getElementById("accounts").innerText=accounts.length;
+
+let progress=accounts.length
+ ? accounts.reduce((s,a)=>s+Math.min(a.followers/TARGET,1),0)
+   /accounts.length*100
+ : 0;
+
+document.getElementById("progressText").innerText=
+ progress.toFixed(1)+"%";
+
+document.getElementById("overallBar").style.width=
+ progress+"%";
+
+let list=document.getElementById("accountList");
+
+if(!accounts.length){
+ list.innerHTML=
+ '<div class="card small">No accounts added yet.</div>';
+ return;
+}
+
+list.innerHTML=accounts.map((a,i)=>{
+
+let p=Math.min(a.followers/TARGET*100,100);
+
+return `
+<div class="card account">
+
+<div class="account-top">
+ <div>
+  <b>${escapeHTML(a.name)}</b>
+  <div class="small">${a.platform}</div>
+ </div>
+
+ <button class="delete" onclick="removeAccount(${i})">
+ Delete
+ </button>
+</div>
+
+<div class="number">${format(a.followers)}</div>
+
+<div class="small">
+ ${p.toFixed(1)}% of 20K target
+</div>
+
+<div class="progress">
+ <div class="bar" style="width:${p}%"></div>
+</div>
+
+<label class="small">Update follower count</label>
+
+<input type="number" min="0"
+ id="update${i}" value="${a.followers}">
+
+<button onclick="updateAccount(${i})">
+ Update
+</button>
+
+</div>
+`;
+
+}).join("");
+
+}
+
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+document.getElementById("accountForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value.trim();
+let platform=document.getElementById("platform").value;
+let followers=Number(document.getElementById("followers").value);
+
+if(!name || !Number.isSafeInteger(followers) || followers<0){
+ alert("Please enter valid information.");
+ return;
+}
+
+accounts.push({
+ name,
+ platform,
+ followers
+});
+
+save();
+render();
+this.reset();
+
+});
+
+function
