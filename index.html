@@ -7,131 +7,106 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
- background:#080b14;
- color:#fff;
- font-family:Arial,sans-serif;
- padding:20px;
+  font-family:Arial,sans-serif;
+  background:#0b1020;
+  color:#fff;
+  padding:20px;
 }
-
 .container{max-width:1100px;margin:auto}
-
-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:30px;
-}
-
-.logo{font-size:23px;font-weight:bold;color:#8b9cff}
-
-.badge{
- background:#17243b;
- padding:8px 12px;
- border-radius:20px;
- color:#83aaff;
- font-size:12px;
-}
-
-h2{margin:20px 0}
-
+header{margin-bottom:25px}
+header h1{font-size:27px;color:#7c9cff}
+header p{color:#9aa5bd;margin-top:7px}
 .stats{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
- gap:15px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;
+  margin-bottom:25px;
 }
-
 .card{
- background:#121827;
- border:1px solid #26334a;
- border-radius:15px;
- padding:20px;
- margin-bottom:15px;
+  background:#151d33;
+  border:1px solid #263451;
+  border-radius:14px;
+  padding:20px;
 }
-
-.label{color:#9aa7bc;font-size:13px}
-
-.number{
- font-size:28px;
- font-weight:bold;
- margin-top:12px;
+.card small{color:#9aa5bd}
+.card h2{font-size:27px;margin-top:10px}
+.facebook{color:#60a5fa}
+.instagram{color:#f472b6}
+.green{color:#4ade80}
+.section-title{margin:25px 0 15px}
+.form{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
 }
-
-.blue{color:#5496ff}
-.pink{color:#ff70bd}
-.green{color:#37d9a0}
-
-button{
- border:0;
- padding:12px 17px;
- border-radius:9px;
- background:#526fff;
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-
-button:hover{opacity:.85}
-
 input,select{
- width:100%;
- padding:13px;
- background:#080e1c;
- color:white;
- border:1px solid #34425b;
- border-radius:9px;
- margin:8px 0 15px;
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #34425e;
+  background:#0b1020;
+  color:white;
+  outline:none;
 }
-
-.form-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:12px;
+button{
+  padding:12px 16px;
+  border:0;
+  border-radius:8px;
+  background:#5378f5;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.progress{
- height:9px;
- background:#293247;
- border-radius:20px;
- overflow:hidden;
- margin:15px 0;
-}
-
-.bar{
- height:100%;
- background:linear-gradient(90deg,#526fff,#b46bff);
- width:0%;
-}
-
+button:hover{opacity:.85}
 .account{
- margin-top:15px;
+  margin-bottom:13px;
 }
-
 .account-top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
 }
-
-.small{font-size:12px;color:#9aa7bc}
-
-.delete{
- background:#e04d63;
- padding:8px 12px;
+.account h3{margin-bottom:8px}
+.account p{color:#9aa5bd;font-size:13px}
+.progress-bg{
+  height:10px;
+  background:#28344c;
+  border-radius:20px;
+  margin:15px 0;
+  overflow:hidden;
 }
-
-footer{
- text-align:center;
- color:#718096;
- padding:30px;
- font-size:12px;
+.progress{
+  height:100%;
+  background:#4ade80;
+  border-radius:20px;
 }
-
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.actions button{font-size:12px}
+.delete{background:#dc4545}
+.edit{background:#526b9d}
+.history-row{
+  padding:12px 0;
+  border-bottom:1px solid #293650;
+  color:#cbd5e1;
+  font-size:14px;
+}
+.empty{color:#9aa5bd;padding:15px 0}
+.footer{
+  text-align:center;
+  color:#65718a;
+  margin:35px 0 10px;
+  font-size:12px;
+}
 @media(max-width:500px){
- body{padding:12px}
- .number{font-size:23px}
+  body{padding:13px}
+  header h1{font-size:23px}
+  .card{padding:16px}
 }
 </style>
 </head>
@@ -140,218 +115,324 @@ footer{
 <div class="container">
 
 <header>
- <div>
-  <div class="logo">SOCIAL GROWTH</div>
-  <div class="small">Multi Account Manager</div>
- </div>
- <div class="badge">● Dashboard</div>
+  <h1>🚀 Social Growth Manager</h1>
+  <p>Multi Account Analytics Dashboard</p>
 </header>
 
-<h2>Overview</h2>
-
 <div class="stats">
+  <div class="card">
+    <small>Total Followers</small>
+    <h2 id="totalFollowers">0</h2>
+  </div>
 
-<div class="card">
- <div class="label">Total Followers</div>
- <div class="number blue" id="total">0</div>
+  <div class="card">
+    <small>Facebook Followers</small>
+    <h2 class="facebook" id="facebookFollowers">0</h2>
+  </div>
+
+  <div class="card">
+    <small>Instagram Followers</small>
+    <h2 class="instagram" id="instagramFollowers">0</h2>
+  </div>
+
+  <div class="card">
+    <small>Total Accounts</small>
+    <h2 id="totalAccounts">0</h2>
+  </div>
 </div>
 
 <div class="card">
- <div class="label">Facebook Followers</div>
- <div class="number blue" id="facebook">0</div>
+  <h3>➕ Add Social Account</h3>
+
+  <form id="accountForm" class="form" style="margin-top:15px">
+
+    <input id="accountName"
+      placeholder="Account Name" required>
+
+    <select id="platform">
+      <option value="Facebook">Facebook</option>
+      <option value="Instagram">Instagram</option>
+    </select>
+
+    <input id="followers"
+      type="number" min="0"
+      placeholder="Current Followers" required>
+
+    <input id="target"
+      type="number" min="1"
+      value="20000"
+      placeholder="Target Followers" required>
+
+    <button type="submit">+ Add Account</button>
+
+  </form>
 </div>
 
-<div class="card">
- <div class="label">Instagram Followers</div>
- <div class="number pink" id="instagram">0</div>
+<h3 class="section-title">📊 My Accounts</h3>
+
+<div id="accountsList"></div>
+
+<div class="card" style="margin-top:25px">
+  <div class="account-top">
+    <h3>📈 Growth History</h3>
+    <button onclick="downloadCSV()">Download Report</button>
+  </div>
+
+  <div id="historyList" style="margin-top:15px"></div>
 </div>
 
-<div class="card">
- <div class="label">Total Accounts</div>
- <div class="number green" id="accounts">0</div>
+<div class="footer">
+  SOCIAL GROWTH MANAGER © 2026
 </div>
-
-</div>
-
-<h2>20K Target Progress</h2>
-
-<div class="card">
- <div class="label">Overall Progress</div>
- <div class="number" id="progressText">0%</div>
- <div class="progress">
-  <div class="bar" id="overallBar"></div>
- </div>
- <div class="small">Target: 20,000 followers per account</div>
-</div>
-
-<h2>Add Social Account</h2>
-
-<div class="card">
-
-<form id="accountForm">
-
-<label>Account Name</label>
-<input id="name" placeholder="Enter account name" required>
-
-<label>Platform</label>
-<select id="platform">
- <option value="Facebook">Facebook</option>
- <option value="Instagram">Instagram</option>
-</select>
-
-<label>Current Followers</label>
-<input id="followers" type="number" min="0"
-placeholder="Example: 1500" required>
-
-<button type="submit">+ Add Account</button>
-
-</form>
-</div>
-
-<h2>My Accounts</h2>
-
-<div id="accountList"></div>
-
-<footer>
-SOCIAL GROWTH MANAGER © 2026
-</footer>
 
 </div>
 
 <script>
+const STORAGE_KEY = "socialAccountsV2";
+const HISTORY_KEY = "socialGrowthHistoryV2";
 
-let accounts = JSON.parse(
- localStorage.getItem("socialAccounts") || "[]"
-);
+let accounts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
 
-const TARGET = 20000;
-
-function save(){
- localStorage.setItem(
-  "socialAccounts",
-  JSON.stringify(accounts)
- );
+function saveData(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(accounts));
+  localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
 }
 
-function format(n){
- return Number(n).toLocaleString("en-US");
+function numberFormat(n){
+  return Number(n || 0).toLocaleString("en-US");
+}
+
+function addHistory(account,oldValue,newValue){
+  history.unshift({
+    name:account.name,
+    platform:account.platform,
+    oldFollowers:oldValue,
+    newFollowers:newValue,
+    change:newValue-oldValue,
+    date:new Date().toLocaleString()
+  });
+
+  history=history.slice(0,100);
 }
 
 function render(){
 
-let total=0;
-let fb=0;
-let ig=0;
+  const total=accounts.reduce((s,a)=>s+a.followers,0);
 
-accounts.forEach(a=>{
- total+=a.followers;
+  const fb=accounts
+    .filter(a=>a.platform==="Facebook")
+    .reduce((s,a)=>s+a.followers,0);
 
- if(a.platform==="Facebook") fb+=a.followers;
- if(a.platform==="Instagram") ig+=a.followers;
-});
+  const ig=accounts
+    .filter(a=>a.platform==="Instagram")
+    .reduce((s,a)=>s+a.followers,0);
 
-document.getElementById("total").innerText=format(total);
-document.getElementById("facebook").innerText=format(fb);
-document.getElementById("instagram").innerText=format(ig);
-document.getElementById("accounts").innerText=accounts.length;
+  document.getElementById("totalFollowers").textContent=numberFormat(total);
+  document.getElementById("facebookFollowers").textContent=numberFormat(fb);
+  document.getElementById("instagramFollowers").textContent=numberFormat(ig);
+  document.getElementById("totalAccounts").textContent=accounts.length;
 
-let progress=accounts.length
- ? accounts.reduce((s,a)=>s+Math.min(a.followers/TARGET,1),0)
-   /accounts.length*100
- : 0;
+  const list=document.getElementById("accountsList");
 
-document.getElementById("progressText").innerText=
- progress.toFixed(1)+"%";
+  if(!accounts.length){
+    list.innerHTML='<div class="card empty">No accounts added yet.</div>';
+  }else{
+    list.innerHTML=accounts.map((a,i)=>{
 
-document.getElementById("overallBar").style.width=
- progress+"%";
+      const percent=Math.min((a.followers/a.target)*100,100);
+      const platformClass=a.platform==="Facebook"?"facebook":"instagram";
 
-let list=document.getElementById("accountList");
+      return `
+      <div class="card account">
 
-if(!accounts.length){
- list.innerHTML=
- '<div class="card small">No accounts added yet.</div>';
- return;
+        <div class="account-top">
+          <div>
+            <h3 class="${platformClass}">${escapeHTML(a.name)}</h3>
+            <p>${a.platform}</p>
+          </div>
+
+          <div class="actions">
+            <button class="edit" onclick="updateAccount(${i})">Update</button>
+            <button class="delete" onclick="deleteAccount(${i})">Delete</button>
+          </div>
+        </div>
+
+        <div class="account-top" style="margin-top:15px">
+          <div>
+            <small>Current Followers</small>
+            <h2>${numberFormat(a.followers)}</h2>
+          </div>
+
+          <div>
+            <small>Target</small>
+            <h2>${numberFormat(a.target)}</h2>
+          </div>
+        </div>
+
+        <div class="progress-bg">
+          <div class="progress" style="width:${percent}%"></div>
+        </div>
+
+        <p>${percent.toFixed(1)}% Complete</p>
+
+      </div>
+      `;
+    }).join("");
+  }
+
+  renderHistory();
 }
 
-list.innerHTML=accounts.map((a,i)=>{
-
-let p=Math.min(a.followers/TARGET*100,100);
-
-return `
-<div class="card account">
-
-<div class="account-top">
- <div>
-  <b>${escapeHTML(a.name)}</b>
-  <div class="small">${a.platform}</div>
- </div>
-
- <button class="delete" onclick="removeAccount(${i})">
- Delete
- </button>
-</div>
-
-<div class="number">${format(a.followers)}</div>
-
-<div class="small">
- ${p.toFixed(1)}% of 20K target
-</div>
-
-<div class="progress">
- <div class="bar" style="width:${p}%"></div>
-</div>
-
-<label class="small">Update follower count</label>
-
-<input type="number" min="0"
- id="update${i}" value="${a.followers}">
-
-<button onclick="updateAccount(${i})">
- Update
-</button>
-
-</div>
-`;
-
-}).join("");
-
-}
-
-function escapeHTML(str){
- return String(str).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
 }
 
 document.getElementById("accountForm")
 .addEventListener("submit",function(e){
 
-e.preventDefault();
+  e.preventDefault();
 
-let name=document.getElementById("name").value.trim();
-let platform=document.getElementById("platform").value;
-let followers=Number(document.getElementById("followers").value);
+  const name=document.getElementById("accountName").value.trim();
+  const platform=document.getElementById("platform").value;
+  const followers=Number(document.getElementById("followers").value);
+  const target=Number(document.getElementById("target").value);
 
-if(!name || !Number.isSafeInteger(followers) || followers<0){
- alert("Please enter valid information.");
- return;
+  if(!name || followers<0 || target<=0){
+    alert("Please enter valid information.");
+    return;
+  }
+
+  const account={
+    id:Date.now(),
+    name,
+    platform,
+    followers,
+    target
+  };
+
+  accounts.push(account);
+  addHistory(account,0,followers);
+
+  saveData();
+  render();
+  this.reset();
+
+  document.getElementById("target").value=20000;
+
+  alert("Account added successfully!");
+});
+
+function updateAccount(index){
+
+  const account=accounts[index];
+
+  const value=prompt(
+    "Enter new follower count:",
+    account.followers
+  );
+
+  if(value===null || value.trim()==="")return;
+
+  const newValue=Number(value);
+
+  if(!Number.isSafeInteger(newValue) || newValue<0){
+    alert("Enter a valid follower number.");
+    return;
+  }
+
+  const oldValue=account.followers;
+
+  account.followers=newValue;
+
+  addHistory(account,oldValue,newValue);
+
+  saveData();
+  render();
 }
 
-accounts.push({
- name,
- platform,
- followers
-});
+function deleteAccount(index){
 
-save();
+  if(!confirm("Are you sure you want to delete this account?"))return;
+
+  accounts.splice(index,1);
+
+  saveData();
+  render();
+}
+
+function renderHistory(){
+
+  const box=document.getElementById("historyList");
+
+  if(!history.length){
+    box.innerHTML='<p class="empty">No growth history yet.</p>';
+    return;
+  }
+
+  box.innerHTML=history.slice(0,20).map(item=>{
+
+    const change=item.change;
+    const color=change>=0?"#4ade80":"#f87171";
+    const sign=change>0?"+":"";
+
+    return `
+      <div class="history-row">
+        <strong>${escapeHTML(item.name)}</strong>
+        (${item.platform})
+        <br>
+        ${numberFormat(item.oldFollowers)}
+        → ${numberFormat(item.newFollowers)}
+        <strong style="color:${color}">
+          (${sign}${numberFormat(change)})
+        </strong>
+        <br>
+        <small>${escapeHTML(item.date)}</small>
+      </div>
+    `;
+  }).join("");
+}
+
+function downloadCSV(){
+
+  if(!accounts.length && !history.length){
+    alert("No data available.");
+    return;
+  }
+
+  const rows=[
+    ["Account","Platform","Current Followers","Target"],
+    ...accounts.map(a=>[
+      a.name,a.platform,a.followers,a.target
+    ])
+  ];
+
+  const csv=rows.map(row=>
+    row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")
+  ).join("\n");
+
+  const blob=new Blob(["\uFEFF"+csv],{
+    type:"text/csv;charset=utf-8;"
+  });
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="social-growth-report.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
 render();
-this.reset();
+</script>
 
-});
-
-function
+</body>
+</html>
